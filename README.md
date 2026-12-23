@@ -65,6 +65,17 @@ Two versions are available:
 
 ![VizionViewer GUI interface](./doc/resources/VizionViewer™-screenshot-2048x1101.webp)
 
+## License
+
+The VizionSDK software and the samples in this repository are licensed under the [MIT License](LICENSE).
+
+The following parts of the packages are **not** covered by the MIT License:
+- **Third-party components**: each stays under its own license.
+- **`VxFx3Cyusb3.dll`** (Windows packages): proprietary, licensed under `LICENSE-VxFx3Cyusb3.txt` in the package.
+- **Camera firmware images**: for use with TechNexion cameras; they may be redistributed unmodified for that use.
+
+See [NOTICE.md](NOTICE.md) for details, and `THIRD-PARTY-NOTICES` in each package for the full license texts.
+
 ## Related links
 - [TechNexion Main Page](https://www.technexion.com/)
 - [TechNexion Github](https://github.com/TechNexion)

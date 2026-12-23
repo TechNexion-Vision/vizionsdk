@@ -1,107 +1,62 @@
 # VizionSDK – Third-Party Software Notice
 
-Copyright (C) 2025 TechNexion Ltd.  
-All rights reserved.
+Copyright (C) 2025 TechNexion Ltd.
 
-The VizionSDK distribution includes multiple components:
+The VizionSDK software (libraries, header files and command-line tools) is
+licensed under the [MIT License](LICENSE). The packages also contain, or use,
+the components below, which stay under their own terms.
 
-- **VizionSDK core library** (`VizionSDK`)  
-- **Command-line utility** (`vizion-ctl`)
-
-Each component includes or depends on third-party open-source software under the terms listed below.  
-Standard runtime libraries (e.g., `glibc`, `libstdc++`, `pthread`) are excluded.
-
----
-
-## Section A – VizionSDK Core Library
-
-### Core Dependencies
-
-- **yaml-cpp (v0.8.0)** — [MIT License](https://github.com/jbeder/yaml-cpp/blob/master/LICENSE)  
-
-- **spdlog (v1.14.1)** — [MIT License](https://github.com/gabime/spdlog/blob/v1.x/LICENSE)  
-
-- **fmt (v10.1.1)** — [MIT License](https://github.com/fmtlib/fmt/blob/master/LICENSE)  
-
-- **rapidjson** — [MIT License](https://github.com/Tencent/rapidjson/blob/master/license.txt)  
-
-- **pugixml** — [MIT License](https://github.com/zeux/pugixml/blob/master/LICENSE.md)  
-
+This page describes VizionSDK **26.12.2 and later**. Every package carries its
+own `THIRD-PARTY-NOTICES` file with the full license texts; for the package you
+have, including earlier versions, that file applies.
 
 ---
 
-### Linux-Specific Dependencies
+## 1. Compiled into VizionSDK and vizion-ctl
 
-- **GStreamer** — [LGPL 2.1](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/licensing.html)  
-  Components: gstreamer-1.0, gstreamer-base-1.0, gstreamer-app-1.0, gstreamer-allocators-1.0  
+| Component | License | Used in |
+|---|---|---|
+| pugixml 1.14 | [MIT](https://github.com/zeux/pugixml/blob/master/LICENSE.md) | SDK library |
+| RapidJSON | [MIT](https://github.com/Tencent/rapidjson/blob/master/license.txt) | SDK library |
+| spdlog 1.14.1 | [MIT](https://github.com/gabime/spdlog/blob/v1.x/LICENSE) | SDK library |
+| fmt 10.2.1 (bundled with spdlog), 10.1.1 (vizion-ctl) | [MIT](https://github.com/fmtlib/fmt/blob/master/LICENSE) | SDK library, vizion-ctl |
+| yaml-cpp 0.8.0 | [MIT](https://github.com/jbeder/yaml-cpp/blob/master/LICENSE) | SDK library |
+| MD5 code from [TheAlgorithms](https://github.com/TheAlgorithms/C-Plus-Plus) | MIT | SDK library |
+| Media Foundation sample code, Microsoft | [MIT](https://github.com/MicrosoftDocs/win32) | SDK library (Windows) |
+| argparse | [MIT](https://github.com/p-ranav/argparse/blob/master/LICENSE) | vizion-ctl |
+| curl 8.5.0 | [curl License](https://curl.se/docs/copyright.html) | vizion-ctl |
+| OpenSSL 3.3.2 | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | vizion-ctl (Linux) |
+| zlib 1.2.11 | [zlib License](https://zlib.net/zlib_license.html) | vizion-ctl (Linux ARM64) |
+| pybind11 | [BSD 3-Clause](https://github.com/pybind/pybind11/blob/master/LICENSE) | Python wheels |
 
-- **libusb-1.0** — [LGPL 2.1](https://github.com/libusb/libusb/blob/master/COPYING)  
+No code under the GNU GPL or LGPL is compiled into VizionSDK or vizion-ctl.
 
-- **libudev** — [LGPL 2.1](https://github.com/systemd/systemd/blob/main/LICENSE.LGPL2.1)  
+## 2. Linux system libraries (not included in the packages)
 
-> **Note:** These libraries are dynamically linked and provided by the Linux distribution.  
-> Standard C/C++ runtimes (glibc, libstdc++) are excluded.
+GStreamer, GLib, libusb-1.0 and libudev are licensed under the GNU LGPL 2.1 or
+later. VizionSDK links to them dynamically; they come from your Linux
+distribution, and you can replace them with compatible versions.
 
+## 3. VxFx3Cyusb3.dll (Windows) – not under the MIT License
 
----
+Windows packages include `VxFx3Cyusb3.dll`, which VizionSDK uses only for FX3
+devices bound to the Cypress CYUSB3 driver. It is proprietary, contains the
+Cypress CyAPI library (Copyright Cypress Semiconductor Corporation, an Infineon
+Technologies company), and is licensed under `LICENSE-VxFx3Cyusb3.txt` in the
+package.
 
-### Windows-Specific Dependencies
+## 4. Camera firmware images – not under the MIT License
 
-- **Windows Media Foundation** — Proprietary (Microsoft Windows SDK)  
+Packages that include vizion-ctl also carry camera firmware images
+(`share/vizion-ctl/firmware` on Linux, `bin\firmware` on Windows). You may use
+them with TechNexion cameras, and you may redistribute them unmodified for that
+use, for example inside a system image or together with VizionSDK. No other
+rights are granted. They are provided "as is", without warranty of any kind,
+and contain third-party components that remain under their owners' licenses.
+See section 4 of `THIRD-PARTY-NOTICES` in the package.
 
----
+## 5. Microsoft Visual C++ runtime (Windows Python wheels)
 
-### Language Bindings
-
-- **pybind11** — [BSD-style License](https://github.com/pybind/pybind11/blob/master/LICENSE)  
-
-- **SWIG (Simplified Wrapper and Interface Generator)** — [GPL v3 with Runtime Exception](http://www.swig.org/Release/LICENSE)  
-  Note: SWIG’s runtime exception allows generated wrapper code to be distributed under proprietary terms.  
-
-- **scikit-build-core (>=0.10)** — [MIT License](https://github.com/scikit-build/scikit-build-core/blob/main/LICENSE)  
-
-
-- **numpy (>=1.21.0)** — [BSD License](https://github.com/numpy/numpy)  
-
----
-
-
-## Section B – vizion-ctl Command-Line Utility
-
-The `vizion-ctl` tool is distributed alongside the SDK and includes additional networking and security dependencies.
-
-### Core Dependencies
-
-- **fmt (v10.1.1)** — [MIT License](https://github.com/fmtlib/fmt/blob/master/LICENSE)  
-- **argparse** — [MIT License](https://github.com/p-ranav/argparse/blob/master/LICENSE)
-- **inquirer (>=3.4.0)** — [MIT License](https://github.com/magmax/python-inquirer)  
-
----
-
-### Networking and Security
-
-- **libcurl (v8.5.0)**  
-  - License: [curl License (MIT-like)](https://curl.se/docs/copyright.html)  
-
-- **OpenSSL (v3.3.2)**  
-  - License: [Apache License 2.0](https://www.openssl.org/source/license.html)  
-  - **Notice:**  
-    This product includes software developed by the OpenSSL Project for use in the OpenSSL Toolkit.  
-    <https://www.openssl.org/>
-
-
----
-
-## Notes
-
-- All listed components are used in compliance with their respective licenses.  
-- No modifications were made to third-party source code unless otherwise noted.  
-- Binary distributions include these components only in compiled form.  
-
----
-
-### Additional Attribution (per Apache License 2.0 §4d)
-
-This software includes portions of OpenSSL licensed under the Apache License 2.0.  
-A copy of the Apache License 2.0 is available at:  
-<https://www.apache.org/licenses/LICENSE-2.0>
+The Windows Python wheels include `msvcp140.dll` and `msvcp140_atomic_wait.dll`,
+distributed under the Microsoft Visual Studio license terms for redistributable
+code.
