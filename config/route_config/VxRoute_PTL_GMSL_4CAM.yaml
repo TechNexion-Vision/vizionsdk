@@ -1,0 +1,34 @@
+# Intel Panther Lake (IPU7), MAX96724 on CSI2 port 0, four VLS-GM2 cameras on
+# GMSL links A-D. Same routes as launch_video_pipeline_ptl.sh. VizionSDK sets
+# these routes by itself when they are missing (media graph walker); use this
+# file with VxActivateYamlRoutes only to force them.
+Routes:
+  - device: "max9x a-0"
+    links:
+      - {src: "0/0", dst: "2/0", enable: 1}
+  - device: "max9x b-0"
+    links:
+      - {src: "0/0", dst: "2/0", enable: 1}
+  - device: "max9x c-0"
+    links:
+      - {src: "0/0", dst: "2/0", enable: 1}
+  - device: "max9x d-0"
+    links:
+      - {src: "0/0", dst: "2/0", enable: 1}
+  - device: "max9x a"
+    links:
+      - {src: "4/0", dst: "0/0", enable: 1}
+      - {src: "5/0", dst: "0/1", enable: 1}
+      - {src: "6/0", dst: "0/2", enable: 1}
+      - {src: "7/0", dst: "0/3", enable: 1}
+  - device: "Intel IPU7 CSI2 0"
+    links:
+      - {src: "0/0", dst: "1/0", enable: 1}
+      - {src: "0/1", dst: "2/1", enable: 1}
+      - {src: "0/2", dst: "3/2", enable: 1}
+      - {src: "0/3", dst: "4/3", enable: 1}
+MediaLinks:
+  - {src: "Intel IPU7 CSI2 0:1", dst: "Intel IPU7 ISYS Capture 0:0", enable: 1}
+  - {src: "Intel IPU7 CSI2 0:2", dst: "Intel IPU7 ISYS Capture 1:0", enable: 1}
+  - {src: "Intel IPU7 CSI2 0:3", dst: "Intel IPU7 ISYS Capture 2:0", enable: 1}
+  - {src: "Intel IPU7 CSI2 0:4", dst: "Intel IPU7 ISYS Capture 3:0", enable: 1}
